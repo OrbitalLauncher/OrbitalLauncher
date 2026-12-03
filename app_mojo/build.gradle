@@ -79,7 +79,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.maxjubayeryt.copper"
+        applicationId "com.orbitallabs.orbital"
         minSdkVersion 23
         targetSdkVersion 36
         versionCode getDateSeconds()
