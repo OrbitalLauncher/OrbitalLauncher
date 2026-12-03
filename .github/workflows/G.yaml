@@ -23,10 +23,10 @@ jobs:
       - name: Generate mojo_release_next.jks in app_mojo
         run: |
           mkdir -p app_mojo
-          rm -rf app_mojo/mojo_upload_next.jks
+          rm -rf app_mojo/mojo_release_next.jks
           keytool -genkeypair \
             -v \
-            -keystore app_mojo/mojo_upload_next.jks \
+            -keystore app_mojo/mojo_release_next.jks \
             -storetype JKS \
             -keyalg RSA \
             -keysize 2048 \
