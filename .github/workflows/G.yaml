@@ -32,8 +32,8 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -alias key0 \
-            -storepass NEO456890 \
-            -keypass NEO456890 \
+            -storepass NEO98765 \
+            -keypass NEO98765 \
             -dname "CN=MojoLauncher, OU=Dev, O=Mojo, L=Unknown, ST=Unknown, C=US"
 
       - name: Commit and push keystore to repo
