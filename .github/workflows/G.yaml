@@ -23,17 +23,17 @@ jobs:
       - name: Generate mojo_release_next.jks in app_mojo
         run: |
           mkdir -p app_mojo
-          rm -f app_mojo/mojo_release_next.jks
+          rm -rf app_mojo/mojo_release_next.jks
           keytool -genkeypair \
             -v \
             -keystore app_mojo/mojo_release_next.jks \
-            -storetype PKCS12 \
+            -storetype JKS \
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000 \
             -alias key0 \
-            -storepass NEO4568 \
-            -keypass NEO4568 \
+            -storepass NEO456890 \
+            -keypass NEO456890 \
             -dname "CN=MojoLauncher, OU=Dev, O=Mojo, L=Unknown, ST=Unknown, C=US"
 
       - name: Commit and push keystore to repo
@@ -41,6 +41,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f app_mojo/mojo_release_next.jks
-          git commit -m "Add mojo_release_next.jks"
+          git commit -m "Add mojo_release_next.jks" || exit 0
           git push
-          
