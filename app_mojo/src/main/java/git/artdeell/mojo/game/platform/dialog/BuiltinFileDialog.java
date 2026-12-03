@@ -238,10 +238,10 @@ public final class BuiltinFileDialog {
                     == Configuration.ORIENTATION_LANDSCAPE;
             int screenWidth = host.getResources().getDisplayMetrics().widthPixels;
             int screenHeight = host.getResources().getDisplayMetrics().heightPixels;
-            int width = Math.min(dp(host, landscape ? 880 : 640),
-                    Math.round(screenWidth * (landscape ? 0.82f : 0.94f)));
-            int height = landscape ? Math.round(screenHeight * 0.84f)
-                    : Math.min(dp(host, 760), Math.round(screenHeight * 0.82f));
+            int width = Math.min(dp(host, landscape ? 960 : 680),
+                    Math.round(screenWidth * (landscape ? 0.94f : 0.96f)));
+            int height = landscape ? Math.round(screenHeight * 0.96f)
+                    : Math.min(dp(host, 840), Math.round(screenHeight * 0.92f));
             window.setLayout(width, height);
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         }
@@ -548,7 +548,8 @@ public final class BuiltinFileDialog {
         state.landscapeLayout = config.orientation == Configuration.ORIENTATION_LANDSCAPE;
         state.compactLayout = config.screenWidthDp < 600;
         state.shortScreen = config.screenHeightDp < 480;
-        int padding = dp(host, state.compactLayout ? 12 : state.landscapeLayout ? 14 : 20);
+        state.tightScreen = state.shortScreen || config.screenHeightDp < 640;
+        int padding = dp(host, state.shortScreen ? 8 : state.compactLayout ? 12 : state.landscapeLayout ? 14 : 20);
         root.setPadding(padding, padding, padding, padding);
 
         state.type = type;
@@ -598,7 +599,7 @@ public final class BuiltinFileDialog {
 
         TextView hintView = content.findViewById(R.id.file_manager_dialog_hint);
         String hint = buildHint(host, state, filterDescription);
-        if (!hint.isEmpty() && !state.shortScreen) {
+        if (!hint.isEmpty() && !state.tightScreen) {
             hintView.setText(hint);
             hintView.setVisibility(View.VISIBLE);
         }
@@ -707,10 +708,46 @@ public final class BuiltinFileDialog {
     }
 
     /**
+     * Small screens get 36dp controls and tighter gaps. The fixed header rows used to eat most of
+     * the dialog height, leaving a sliver of a list and pushing the bottom actions out of view.
+     */
+    private static void shrinkControls(Activity host, State state, LinearLayout content) {
+        int size = dp(host, 36);
+        int[] ids = {R.id.file_manager_up, R.id.file_manager_refresh, R.id.file_manager_hidden,
+                R.id.file_manager_new_folder, R.id.file_manager_system, R.id.file_manager_filter,
+                R.id.file_manager_select_all, R.id.file_manager_sort, R.id.file_manager_path,
+                R.id.file_manager_search_pill};
+        for (int id : ids) {
+            View view = content.findViewById(id);
+            if (view == null) continue;
+            ViewGroup.LayoutParams params = view.getLayoutParams();
+            params.height = size;
+            if (view instanceof com.google.android.material.button.MaterialButton
+                    && id != R.id.file_manager_sort) {
+                params.width = size;
+            }
+            view.setLayoutParams(params);
+        }
+        shrinkMargin(content.findViewById(R.id.file_manager_path_row), dp(host, 4));
+        shrinkMargin(content.findViewById(R.id.file_manager_tools_row), dp(host, 4));
+        shrinkMargin(content.findViewById(R.id.file_manager_list_container), dp(host, 4));
+    }
+
+    private static void shrinkMargin(View view, int topMargin) {
+        if (view == null) return;
+        ViewGroup.LayoutParams params = view.getLayoutParams();
+        if (params instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) params).topMargin = topMargin;
+            view.setLayoutParams(params);
+        }
+    }
+
+    /**
      * Phones in portrait stack the search field above the tool buttons. Short landscape screens
      * share the title line with them so the list keeps as much height as possible.
      */
     private static void arrangeToolbar(Activity host, State state, LinearLayout content) {
+        if (state.tightScreen) shrinkControls(host, state, content);
         LinearLayout toolsRow = content.findViewById(R.id.file_manager_tools_row);
         View searchPill = content.findViewById(R.id.file_manager_search_pill);
         View toolsScroll = content.findViewById(R.id.file_manager_tools_scroll);
@@ -735,9 +772,10 @@ public final class BuiltinFileDialog {
             content.removeView(toolsRow);
             content.removeView(titleView);
             headerRow.addView(titleView, new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            titleView.setMaxWidth(dp(host, 220));
             LinearLayout.LayoutParams pillParams = new LinearLayout.LayoutParams(
-                    dp(host, 200), dp(host, 44));
+                    0, dp(host, 36), 1f);
             pillParams.setMarginStart(dp(host, 8));
             headerRow.addView(searchPill, pillParams);
             LinearLayout.LayoutParams toolsParams = new LinearLayout.LayoutParams(
@@ -2337,6 +2375,8 @@ public final class BuiltinFileDialog {
         boolean compactLayout;
         boolean landscapeLayout;
         boolean shortScreen;
+        /** Small phones in any orientation: smaller controls and no hint so the list keeps its height. */
+        boolean tightScreen;
         boolean restricted;
         boolean showHidden = true;
         boolean filterEnabled;

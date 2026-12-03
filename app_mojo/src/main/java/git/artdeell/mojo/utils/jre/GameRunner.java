@@ -372,6 +372,16 @@ public class GameRunner {
             if(showDialog(activity, R.string.gr_err_renderer_load_Failed)) return;
             System.exit(0);
         }
+        // Socket bridge used by the patched tinyfd classes to reach the launcher file manager
+        // without any native code in the game JVM.
+        try {
+            int dialogPort = git.artdeell.mojo.game.platform.dialog.DialogSocketServer.ensureStarted();
+            javaArgList.add("-Dmojo.dialog.port=" + dialogPort);
+            javaArgList.add("-Dmojo.dialog.token="
+                    + git.artdeell.mojo.game.platform.dialog.DialogSocketServer.getToken());
+        } catch (IOException e) {
+            Log.w("GameRunner", "Dialog socket bridge unavailable", e);
+        }
         javaArgList.add("-Dorg.lwjgl.opengl.libname=libGLMojo.so");
         javaArgList.add("-Dorg.lwjgl.freetype.libname="+ Tools.NATIVE_LIB_DIR+"/libfreetype.so");
 

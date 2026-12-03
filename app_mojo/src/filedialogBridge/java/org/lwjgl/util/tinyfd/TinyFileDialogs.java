@@ -1,5 +1,12 @@
 package org.lwjgl.util.tinyfd;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
@@ -86,6 +93,7 @@ public class TinyFileDialogs {
     }
 
     public static void tinyfd_beep() {
+        if (remoteCall("beep", new String[0], null) != REMOTE_UNAVAILABLE) return;
         if (!sNativeLoaded) return;
         try {
             bridgeBeep();
@@ -132,6 +140,15 @@ public class TinyFileDialogs {
             replyToQuery();
             return 1;
         }
+        String remote = remoteCall("message", new String[]{title, message, dialogType, iconType,
+                String.valueOf(defaultButton)}, null);
+        if (remote != REMOTE_UNAVAILABLE) {
+            try {
+                return remote != null ? Integer.parseInt(remote) : 0;
+            } catch (NumberFormatException e) {
+                return 0;
+            }
+        }
         if (!sNativeLoaded) return 0;
         try {
             return bridgeMessageBox(title, message, dialogType, iconType, defaultButton);
@@ -154,8 +171,11 @@ public class TinyFileDialogs {
             replyToQuery();
             return "android";
         }
-        if (!sNativeLoaded) return null;
         // A null default input means a password box in tinyfd terms.
+        String remote = remoteCall("input", new String[]{title, message, defaultInput,
+                defaultInput == null ? "1" : "0"}, null);
+        if (remote != REMOTE_UNAVAILABLE) return remote;
+        if (!sNativeLoaded) return null;
         try {
             return bridgeInputBox(title, message, defaultInput, defaultInput == null);
         } catch (UnsatisfiedLinkError e) {
@@ -181,6 +201,9 @@ public class TinyFileDialogs {
             replyToQuery();
             return "android";
         }
+        String remote = remoteCall("save", new String[]{title, defaultPath, filterDescription},
+                patternsToStrings(filterPatterns));
+        if (remote != REMOTE_UNAVAILABLE) return remote;
         if (!sNativeLoaded) return null;
         try {
             return bridgeSaveFileDialog(title, defaultPath, patternsToStrings(filterPatterns), filterDescription);
@@ -210,6 +233,9 @@ public class TinyFileDialogs {
             replyToQuery();
             return "android";
         }
+        String remote = remoteCall("open", new String[]{title, defaultPath, filterDescription,
+                allowMultiple ? "1" : "0"}, patternsToStrings(filterPatterns));
+        if (remote != REMOTE_UNAVAILABLE) return remote;
         if (!sNativeLoaded) return null;
         try {
             // FileDialogBridge joins multiple picks with '|', the tinyfd separator.
@@ -234,6 +260,8 @@ public class TinyFileDialogs {
             replyToQuery();
             return "android";
         }
+        String remote = remoteCall("folder", new String[]{title, defaultPath}, null);
+        if (remote != REMOTE_UNAVAILABLE) return remote;
         if (!sNativeLoaded) return null;
         try {
             return bridgeSelectFolderDialog(title, defaultPath);
@@ -278,13 +306,15 @@ public class TinyFileDialogs {
         }
         String initialHex = parsed
                 ? defaultHex : String.format("#%02X%02X%02X", r, g, b);
-        if (!sNativeLoaded) return null;
-        String result;
-        try {
-            result = bridgeColorChooser(title, initialHex);
-        } catch (UnsatisfiedLinkError e) {
-            sNativeLoaded = false;
-            return null;
+        String result = remoteCall("color", new String[]{title, initialHex}, null);
+        if (result == REMOTE_UNAVAILABLE) {
+            if (!sNativeLoaded) return null;
+            try {
+                result = bridgeColorChooser(title, initialHex);
+            } catch (UnsatisfiedLinkError e) {
+                sNativeLoaded = false;
+                return null;
+            }
         }
         if (result == null) return null;
         if (result.length() == 7 && result.charAt(0) == '#') {
@@ -316,6 +346,9 @@ public class TinyFileDialogs {
     private static int notifyPopup(String title, String message, String iconType) {
         if (isQuery(title)) {
             replyToQuery();
+            return 1;
+        }
+        if (remoteCall("notify", new String[]{title, message, iconType}, null) != REMOTE_UNAVAILABLE) {
             return 1;
         }
         if (!sNativeLoaded) return 1;
@@ -358,6 +391,42 @@ public class TinyFileDialogs {
                                                  boolean password);
     private static native void bridgeNotifyPopup(String title, String message, String iconType);
     private static native void bridgeBeep();
+
+    // region Socket bridge to the launcher (no native code needed in the game JVM)
+
+    /** Returned by remoteCall when the launcher socket is missing or failed, so JNI is tried. */
+    private static final String REMOTE_UNAVAILABLE = new String("remote-unavailable");
+
+    private static String remoteCall(String op, String[] args, String[] patterns) {
+        String portProperty = System.getProperty("mojo.dialog.port");
+        String token = System.getProperty("mojo.dialog.token");
+        if (portProperty == null || token == null) return REMOTE_UNAVAILABLE;
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress("127.0.0.1", Integer.parseInt(portProperty)), 3000);
+            DataOutputStream out = new DataOutputStream(new BufferedOutputStream(socket.getOutputStream()));
+            out.writeUTF(token);
+            out.writeUTF(op);
+            writeStrings(out, args);
+            writeStrings(out, patterns);
+            out.flush();
+            DataInputStream in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
+            return in.readBoolean() ? in.readUTF() : null;
+        } catch (IOException | RuntimeException e) {
+            System.err.println("[TinyFileDialogs] Launcher dialog socket failed for '" + op + "': " + e);
+            return REMOTE_UNAVAILABLE;
+        }
+    }
+
+    private static void writeStrings(DataOutputStream out, String[] values) throws IOException {
+        int count = values != null ? values.length : 0;
+        out.writeInt(count);
+        for (int i = 0; i < count; i++) {
+            out.writeBoolean(values[i] != null);
+            if (values[i] != null) out.writeUTF(values[i]);
+        }
+    }
+
+    // endregion
 
     private static String toString(CharSequence value) {
         return value != null ? value.toString() : null;
