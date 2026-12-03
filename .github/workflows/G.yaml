@@ -23,17 +23,17 @@ jobs:
       - name: Generate mojo_release_next.jks in app_mojo
         run: |
           mkdir -p app_mojo
-          rm -rf app_mojo/mojo_release_next.jks
+          rm -rf app_mojo/mojo_upload_next.jks
           keytool -genkeypair \
             -v \
-            -keystore app_mojo/mojo_release_next.jks \
+            -keystore app_mojo/mojo_upload_next.jks \
             -storetype JKS \
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000 \
             -alias key0 \
-            -storepass NEO98765 \
-            -keypass NEO98765 \
+            -storepass NEO12345 \
+            -keypass NEO12345 \
             -dname "CN=MojoLauncher, OU=Dev, O=Mojo, L=Unknown, ST=Unknown, C=US"
 
       - name: Commit and push keystore to repo
