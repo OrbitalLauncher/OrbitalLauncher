@@ -1,45 +1,24 @@
-name: Generate and Commit Keystore
+name: Encode JKS to Base64
 
 on:
-  workflow_dispatch: # Run manually from the Actions tab
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 jobs:
-  generate-keystore:
-    runs-on: ubuntu-latest
-
+  encode:
+    runs-on: ubuntu-22.04
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Convert JKS to Base64 text files
+        run: |
+          base64 -w 0 app_mojo/mojo_release_next.jks > release.txt
+          base64 -w 0 app_mojo/mojo_upload_next.jks > upload.txt
+
+      - name: Upload text files
+        uses: actions/upload-artifact@v4
         with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Generate mojo_release_next.jks in app_mojo
-        run: |
-          mkdir -p app_mojo
-          rm -rf app_mojo/mojo_upload_next.jks
-          keytool -genkeypair \
-            -v \
-            -keystore app_mojo/mojo_upload_next.jks \
-            -storetype JKS \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -alias key0 \
-            -storepass NEO54321 \
-            -keypass NEO54321 \
-            -dname "CN=MojoLauncher, OU=Dev, O=Mojo, L=Unknown, ST=Unknown, C=US"
-
-      - name: Commit and push keystore to repo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f app_mojo/mojo_upload_next.jks
-          git commit -m "Add mojo_upload_next.jks" || exit 0
-          git push
+          name: keystore-base64-texts
+          path: |
+            release.txt
+            upload.txt
