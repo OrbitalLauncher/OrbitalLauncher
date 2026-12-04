@@ -23,6 +23,9 @@ jobs:
         run: |
           mkdir -p app_mojo base64_artifacts
 
+          # Remove existing keystores so keytool doesn't fail on re-runs
+          rm -f app_mojo/mojo_release_next.jks app_mojo/mojo_upload_next.jks
+
           keytool -genkeypair -v \
             -keystore app_mojo/mojo_release_next.jks \
             -alias key0 \
@@ -52,8 +55,7 @@ jobs:
       - name: Commit and Push Keystores
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app_mojo/mojo_release_next.jks app_mojo/mojo_upload_next.jks
-          git commit -m "chore(signing): add mojo_release_next and mojo_upload_next keystores"
+          git diff --staged --quiet || git commit -m "chore(signing): add mojo_release_next and mojo_upload_next keystores"
           git push
-          
