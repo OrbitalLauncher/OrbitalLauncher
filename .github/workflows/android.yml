@@ -126,11 +126,11 @@ jobs:
         if: github.repository_owner == 'OrbitalMCTeam' && github.ref == 'refs/heads/v3_openjdk'
         uses: softprops/action-gh-release@v3
         with:
-          name: Copper Nightly Builds
+          name: Orbital Nightly Builds
           prerelease: true
           tag_name: nightly
           body: |
-            Copper nightly build.
+            Orbital nightly build.
             Commit hash: ${{ github.sha }}
           files: |
             out/Orbital-release.apk
