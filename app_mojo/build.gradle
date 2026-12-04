@@ -79,7 +79,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.orbitallabs.orbital"
+        applicationId "org.orbitallabs.orbital"
         minSdkVersion 23
         targetSdkVersion 36
         versionCode getDateSeconds()
