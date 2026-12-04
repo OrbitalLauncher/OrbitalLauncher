@@ -1,0 +1,59 @@
+name: Generate and Commit Keystores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-keystores:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Generate Keystores & Base64
+        run: |
+          mkdir -p app_mojo base64_artifacts
+
+          keytool -genkeypair -v \
+            -keystore app_mojo/mojo_release_next.jks \
+            -alias key0 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "12345678" \
+            -keypass "12345678" \
+            -dname "CN=Mojo App, OU=Mobile, O=Mojo, L=City, S=State, C=US"
+
+          keytool -genkeypair -v \
+            -keystore app_mojo/mojo_upload_next.jks \
+            -alias key0 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "87654321" \
+            -keypass "87654321" \
+            -dname "CN=Mojo App, OU=Mobile, O=Mojo, L=City, S=State, C=US"
+
+          base64 -w 0 app_mojo/mojo_release_next.jks > base64_artifacts/mojo_release_next.jks.base64.txt
+          base64 -w 0 app_mojo/mojo_upload_next.jks > base64_artifacts/mojo_upload_next.jks.base64.txt
+
+      - name: Upload Base64 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mojo-keystores-base64
+          path: base64_artifacts/
+          retention-days: 5
+
+      - name: Commit and Push Keystores
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add app_mojo/mojo_release_next.jks app_mojo/mojo_upload_next.jks
+          git commit -m "chore(signing): add mojo_release_next and mojo_upload_next keystores"
+          git push
+          
