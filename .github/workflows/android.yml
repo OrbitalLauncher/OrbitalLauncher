@@ -89,7 +89,7 @@ jobs:
         if: github.repository_owner == 'OrbitalMCTeam' && github.event_name != 'pull_request'
         run: |
           gradle :app_mojo:assembleFullPubRelease
-          mv app_mojo/build/outputs/apk/full/pubRelease/app_mojo-full-pubRelease.apk out/Copper-release.apk
+          mv app_mojo/build/outputs/apk/full/pubRelease/app_mojo-full-pubRelease.apk out/Orbital-release.apk
       - name: Gen md5sums
         run: |
           md5sum out/app-debug-full.apk > out/app-debug-full.md5
@@ -112,7 +112,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-release
-          path: out/Copper-release.apk
+          path: out/Orbital-release.apk
 
       - name: Upload AAB
         if: github.repository_owner == 'OrbitalMCTeam' && (github.ref == 'refs/heads/v3_openjdk' || startsWith(github.ref, 'refs/tags/v'))
@@ -133,7 +133,7 @@ jobs:
             Copper nightly build.
             Commit hash: ${{ github.sha }}
           files: |
-            out/OrbitalLauncher-release.apk
+            out/Orbital-release.apk
 
       - name: Upload onto the Google Play testing track
         continue-on-error: true
