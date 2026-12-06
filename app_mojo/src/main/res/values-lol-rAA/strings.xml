@@ -196,7 +196,7 @@
     <string name="pedit_java_runtime">Java runtime</string>
     <string name="pedit_renderer">Renderer</string>
     <string name="notif_channel_name">Geneal</string>
-    <string name="lazy_service_default_title">Copper background police</string>
+    <string name="lazy_service_default_title">orbiital background police</string>
     <string name="use_global_default">(Use Base Normal)</string>
     <string name="default_control">Default controlmap</string>
     <string name="progresslayout_tasks_in_progress">%d taskz in progress</string>
@@ -208,7 +208,7 @@
     <string name="folder_fragment_select">Select folderz</string>
     <string name="main_login_done">Login ready sir</string>
     <string name="main_add_account">Add block game account</string>
-    <string name="tasks_ongoing">Taskz are in da zone, be patient</string>
+    <string name="tasks_ongoing">Taskz are in da zone, be patient you impatient boy</string>
     <string name="no_saved_accounts">No saved accounts for block game need help</string>
 
     <string name="xerr_unknown">Unknown xbox live api error %d</string>
