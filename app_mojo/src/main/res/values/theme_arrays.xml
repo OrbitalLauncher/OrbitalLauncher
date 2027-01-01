@@ -12,7 +12,7 @@
     </string-array>
     <string-array name="color_source_names">
         <item>Wallpaper colors (Android 12+)</item>
-        <item>Copper</item>
+        <item>Orbital</item>
         <item>Custom color</item>
         <item>Crimson</item>
         <item>Sunset</item>
@@ -23,7 +23,7 @@
         <item>Midnight</item>
         <item>Lavender</item>
         <item>Rose</item>
-        <item>AMOLED Copper</item>
+        <item>AMOLED Orbital</item>
     </string-array>
     <string-array name="color_source_values">
         <item>dynamic</item>

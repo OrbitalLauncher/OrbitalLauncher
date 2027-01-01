@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">Copper</string>
+    <string name="app_short_name">Orbital</string>
     <!-- Action bar part -->
     <!-- Languages list part -->
     <!-- Login strings -->
@@ -171,7 +171,7 @@
     <string name="preference_java_description">Java Runtimes, аргументи JVM, обсяг ОЗП та пісочниця</string>
     <string name="preference_misc_title">Інші параметри</string>
     <string name="preference_misc_description">Список версій та перевірка бібліотек</string>
-    <string name="preference_experimental_title">Експериментальні штуки</string>
+    <string name="preference_experimental_title">Experimental stuff</string>
     <string name="preference_experimental_description">Використовуйте параметри там з обережністю, ніякої підтримки</string>
     <string name="preference_sustained_performance_title">Увімкнути режим постійної продуктивности</string>
     <string name="preference_sustained_performance_description">Увімкнувши цю функцію, ваш телефон не буде перегріватися, шляхом обмеження пікової продуктивності.</string>
@@ -200,7 +200,7 @@
     <string name="pedit_java_runtime">Середовище Java</string>
     <string name="pedit_renderer">Візуалізатор</string>
     <string name="notif_channel_name">Загальне</string>
-    <string name="lazy_service_default_title">Фонова Служба Copper</string>
+    <string name="lazy_service_default_title">Фонова Служба Orbital</string>
     <string name="mcl_setting_veroption_installed">Встановлено</string>
     <string name="use_global_default">(Використовувати за стандартом)</string>
     <string name="default_control">Стандартне керування</string>
@@ -315,7 +315,7 @@
     <string name="notif_download_finished_desc">Натисніть, щоб закінчити встановлення!</string>
     <string name="preference_category_gestures">Жести</string>
     <string name="preference_category_buttons">Кнопки</string>
-    <string name="preference_category_experimental_settings">Експериментальні налаштування</string>
+    <string name="preference_category_experimental_settings">Experimental stuff</string>
     <string name="preference_category_java_tweaks">Оптимізація Java</string>
     <string name="preference_category_main_categories">Категорії</string>
     <string name="preference_category_miscellaneous">Інші параметри</string>

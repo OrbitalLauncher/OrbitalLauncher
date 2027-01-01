@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">Copper</string>
+    <string name="app_short_name">Orbital</string>
 
     <!-- Action bar part -->
 
@@ -341,7 +341,7 @@
     <string name="preference_java_description">Java Runtimes, JVM Arguments, RAM amount and sandbox</string>
     <string name="preference_misc_title">Miscellaneous settings</string>
     <string name="preference_misc_description">Version list and libraries check</string>
-    <string name="preference_experimental_title">Experimental Stuff</string>
+    <string name="preference_experimental_title">Experimental stuff</string>
     <string name="preference_experimental_description">Use things there with consideration, no support</string>
     <string name="preference_sustained_performance_title">Enable sustained performance mode</string>
     <string name="preference_sustained_performance_description">Limit thermal throttling by limiting peak performance.</string>
@@ -391,7 +391,7 @@
     <string name="color_default_hex" translatable="false">FFFF0000</string>
     <string name="notif_channel_name">General</string>
     <string name="notif_channel_id" translatable="false">channel_id</string>
-    <string name="lazy_service_default_title">Copper Foreground Service</string>
+    <string name="lazy_service_default_title">Orbital Foreground Service</string>
     <string name="mcl_setting_veroption_installed">Installed</string>
     <string name="use_global_default">(Use global default)</string>
     <string name="default_control">Default controlmap</string>
@@ -534,7 +534,16 @@
     <string name="notif_download_finished_desc">Click here to start it!</string>
     <string name="preference_category_gestures">Gestures</string>
     <string name="preference_category_buttons">Buttons</string>
-    <string name="preference_category_experimental_settings">Experimental fuckury</string>
+    <string name="preference_github_updates_title">Enable updates from GitHub</string>
+    <string name="preference_github_updates_description">Check GitHub for a newer Orbital release and offer to download it when one is available.</string>
+    <string name="github_update_title">Update available</string>
+    <string name="github_update_message">Orbital %1$s is available.\nYou are using %2$s.</string>
+    <string name="github_update_downloading">Downloading update…</string>
+    <string name="github_update_failed">Could not download the update. Check your connection and try again.</string>
+    <string name="github_update_install_permission">Orbital needs permission to install apps to install the update. Allow it, then come back and download again.</string>
+    <string name="github_update_remind_later">Remind me in 7 days</string>
+    <string name="renderer_download_button">Download renderers</string>
+    <string name="preference_category_experimental_settings">Experimental stuff</string>
     <string name="preference_category_java_tweaks">Java Tweaks</string>
     <string name="preference_category_main_categories">Categories</string>
     <string name="preference_category_miscellaneous">Miscellaneous settings</string>
@@ -596,10 +605,10 @@
     <string name="controller_remapper_expand_entry">Expand to change keycodes</string>
     <string name="preference_remap_controller_title">Change controller key bindings</string>
     <string name="preference_remap_controller_description">Allows you to modify the keyboard keys bound to each controller button</string>
-    <string name="mcl_button_social_media">Discord</string>
+    <string name="mcl_button_social_media">GitHub</string>
     <string name="ltw_render_distance_warning_msg">Your GPU is not capable of rendering above 7 render distance without Sodium or other similar mods. The render distance will be automatically reduced when you click "OK".</string>
     <string name="mcl_button_open_directory">Open game directory</string>
-    <string name="social_media_invite" translatable="false">https://discord.gg/j8GTQv3YvY</string>
+    <string name="social_media_invite" translatable="false">https://github.com/OrbitalLauncher/Orbital-Launcher</string>
     <string name="local_login_bad_username_title">Unsuitable username</string>
     <string name="local_login_bad_username_text">The username must be between 3–16 characters long, and must only contain latin letters, numbers 0–9 and underscores.</string>
     <string name="quick_setting_title">Quick settings</string>
@@ -814,7 +823,7 @@
     <string name="mjdl_json_error_title">Game metadata error</string>
     <string name="mjdl_json_error_subtitle_1">The data for this version is not available. Check your Internet connection or reinstall it.</string>
     <string name="mjdl_json_error_subtitle_3">The data for this version is corrupt. Turn on game manifest verification and try downloading again.</string>
-    <string name="mjdl_json_error_subtitle_2">The data for this version is malformed. Please report this on our GitHub or on the Discord. (%s)</string>
+    <string name="mjdl_json_error_subtitle_2">The data for this version is malformed. Please report this on our GitHub. (%s)</string>
     <string name="mjdl_native_error_title">Game library error</string>
     <string name="mjdl_native_error_subtitle_1">The library %s requires code for %s, but it is not included.</string>
     <string name="mjdl_native_error_subtitle_2">Failed to extract native libraries</string>
@@ -825,7 +834,7 @@
     <string name="mjdl_disk_error_subtitle_2">Failed to save instance after updating the Java Runtime.</string>
     <string name="mjdl_download_error_title">Download error</string>
     <string name="mjdl_download_error_subtitle">Download failed. Check your internet connection and make sure that you have enough free disk space.</string>
-    <string name="mjdl_download_error_subtitle_2">File verification failed. Please try again. If this is a modded version, please try reinstalling. Otherwise, if this error keeps happening, contact us on GitHub or on Discord.</string>
+    <string name="mjdl_download_error_subtitle_2">File verification failed. Please try again. If this is a modded version, please try reinstalling. Otherwise, if this error keeps happening, contact us on GitHub.</string>
     <string name="bta_configuring">Configuring BTA…</string>
     <string name="pref_blocklist_disable_title">Disable server blocklist</string>
     <string name="pref_blocklist_disable_description">Prevent the MC server blocklist from loading. This allows you to play on blocked servers (like 6b6t.org)</string>

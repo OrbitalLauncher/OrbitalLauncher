@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">Copper</string>
+    <string name="app_short_name">Orbital</string>
     <!-- Action bar part -->
     <!-- Languages list part -->
     <!-- Login strings -->
@@ -169,7 +169,7 @@
     <string name="preference_java_description">Versões do Java, Argumentos do JVM, Quantidade de memória operativa, e sandbox</string>
     <string name="preference_misc_title">Definições diversas</string>
     <string name="preference_misc_description">Lista de versões, e verificações das bibliotecas</string>
-    <string name="preference_experimental_title">Coisas experimentais</string>
+    <string name="preference_experimental_title">Experimental stuff</string>
     <string name="preference_experimental_description">Use estas coisas com precaução, não são suportadas</string>
     <string name="preference_sustained_performance_title">Habilitar modo de desempenho constante</string>
     <string name="preference_edit_controls_title">Editar controlos personalizados</string>

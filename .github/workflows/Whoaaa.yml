@@ -1,0 +1,38 @@
+name: Change renderer page link
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point the download button to the Orbital page
+        run: |
+          FILE=app_mojo/src/main/java/git/artdeell/mojo/prefs/RendererListPreference.java
+          OLD='https://copper.maxjubayeryt.com/renderers'
+          NEW='https://orbitallauncher.github.io/Website/Renderers/'
+          if grep -qF "$NEW" "$FILE"; then
+            echo "Already changed"
+          elif grep -qF "$OLD" "$FILE"; then
+            sed -i "s#$OLD#$NEW#g" "$FILE"
+          else
+            echo "Old link not found in $FILE"
+            exit 1
+          fi
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to change"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Fix[renderers]: point the download button to the Orbital page"
+            git push
+          fi

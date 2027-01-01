@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">Copper</string>
+    <string name="app_short_name">Orbital</string>
     <!-- Action bar part -->
     <!-- Languages list part -->
     <!-- Login strings -->
@@ -134,7 +134,7 @@
     <string name="preference_control_title">Kontrolin ang customization</string>
     <string name="preference_java_title">Mga tweaks sa Java</string>
     <string name="preference_misc_title">Karagdagang setting</string>
-    <string name="preference_experimental_title">Pang-eksperimentong ng bagay</string>
+    <string name="preference_experimental_title">Experimental stuff</string>
     <string name="preference_sustained_performance_title">I-enable ang sustained performance mode</string>
     <string name="preference_edit_controls_title">Ibahin ang pasadyang mga kontrol</string>
     <string name="preference_category_virtual_mouse">Virtual mouse</string>
@@ -150,7 +150,7 @@
     <string name="pedit_java_runtime">Java Runtime</string>
     <string name="pedit_renderer">Renderer</string>
     <string name="notif_channel_name">Pangkalahatan</string>
-    <string name="lazy_service_default_title">Serbisyong Harapan ng Copper</string>
+    <string name="lazy_service_default_title">Serbisyong Harapan ng Orbital</string>
     <string name="mcl_setting_veroption_installed">Naka-Install</string>
     <string name="of_dl_progress">Nagda-download %s</string>
     <string name="generic_debug">Debug</string>
