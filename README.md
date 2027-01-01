@@ -4,8 +4,8 @@
 
 <img src="./app_mojo/src/main/assets/mojo.webp" align="left" width="150" height="150" alt="Copper logo">
 
-![GitHub commit activity](https://img.shields.io/github/commit-activity/m/OrbitalLauncher/Orbital-Launcher)
-![GitHub Downloads](https://img.shields.io/github/downloads/OrbitalLauncher/Orbital-Launcher/total)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/m/OrbitalLauncher/OrbitalLauncher)
+![GitHub Downloads](https://img.shields.io/github/downloads/OrbitalLauncher/OrbitalLauncher/total)
 ![Platform](https://img.shields.io/badge/platform-Android-green)
 ![Min SDK](https://img.shields.io/badge/minSdk-26-blue)
 ![Android CI](https://github.com/OrbitalLauncher/Orbital-Launcher/actions/workflows/android.yml/badge.svg)
@@ -32,12 +32,12 @@
 
 You can get Orbital via four methods:
 
-1. You can get the prebuilt app from the [releases section](https://github.com/OrbitalLauncher/Orbital-Launcher/releases/).
+1. You can get the prebuilt app from the [releases section](https://github.com/OrbitalLauncher/OrbitalLauncher/releases/).
 
 2. You can get it from Google Play by clicking on this badge:
 [![Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=com.maxjubayeryt.copper)
 
-3. You can get early builds from [Github Actions](https://github.com/OrbitalLauncher/Orbital-Launcher/actions).
+3. You can get early builds from [Github Actions](https://github.com/OrbitalLauncher/OrbitalLauncher/actions).
 
 4. You can [build](#building) from source.
 ## Building   
